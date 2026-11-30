@@ -128,7 +128,7 @@ flowchart TB
     CI -.deploy gate.-> App
 ```
 
-### The approval flow (the part that matters)
+### Approval flow
 
 ```mermaid
 sequenceDiagram
@@ -161,7 +161,7 @@ hash will not match and the tool refuses. That property is asserted in
 
 ---
 
-## Repo layout
+## Repo layout (planned)
 
 ```
 opsagent/
