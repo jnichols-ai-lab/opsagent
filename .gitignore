@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+uv.lock.bak
+
+# Env / secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Tooling
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# azd environment (contains subscription ids, not secrets, but never committed)
+.azure/
+
+# Local artefacts
+data/kb/
+evals/results/local/
+*.log

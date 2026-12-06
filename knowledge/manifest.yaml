@@ -1,0 +1,562 @@
+# The corpus contract. Article ids are stable and are referenced by eval labels - do not renumber.
+version: 1
+description: 'Corpus for index opsagent-kb-v1: 40 public ServiceNow documentation articles plus 10 synthetic operations
+  runbooks. This file is the contract - ingest reads it, scripts/fetch_corpus.py rebuilds data/kb from it.'
+retrieved_from:
+  repo: ServiceNow/ServiceNowDocs
+  ref: brazil
+  commit: 08d5adb69e2906e0d6c498db7e06a864fd422ffb
+  retrieved: '2026-12-06'
+  license_note: Public product documentation used unmodified for a personal engineering project. Not affiliated
+    with or endorsed by ServiceNow.
+articles:
+- id: incident-management/c_IncidentManagement
+  title: Incident Management
+  area: incident-management
+  path: data/kb/incident-management/c_IncidentManagement.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/c_IncidentManagement.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagement.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 5278
+  sha256: 0c6ae25db80cd6f335d58c2c0a501ec292e48d72f2df1aded62d6ad1f57f4dbc
+- id: incident-management/c_IncidentManagementStateModel
+  title: Incident life cycle
+  area: incident-management
+  path: data/kb/incident-management/c_IncidentManagementStateModel.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/c_IncidentManagementStateModel.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 2824
+  sha256: 6b64350387890c0cbfacbfad2d504fcb7529981b2009424baa9fe0784dc30bd3
+- id: incident-management/def-prio-lookup-rules
+  title: Define priority lookup rules
+  area: incident-management
+  path: data/kb/incident-management/def-prio-lookup-rules.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/def-prio-lookup-rules.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html
+  last_modified: '2026-09-10'
+  topic_type: task
+  bytes: 3566
+  sha256: 330beb60c4e2de4b7094e9b4b729d28b01f16c041ba73aec3f5897a6bf7fd562
+- id: incident-management/incident-management-process
+  title: Exploring Incident Management
+  area: incident-management
+  path: data/kb/incident-management/incident-management-process.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/incident-management-process.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-process.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 4780
+  sha256: 25554577fbd46c56e1128b01529b45eada29eb6e3f06e9b73ad6995a5b4d15d6
+- id: incident-management/incident-management-properties
+  title: Incident Management properties
+  area: incident-management
+  path: data/kb/incident-management/incident-management-properties.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/incident-management-properties.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html
+  last_modified: '2026-09-10'
+  topic_type: reference
+  bytes: 12642
+  sha256: 833ccbe09aefeed4d859fb066c09a0bca2c2ba48853baf0631e4730896f8c589
+- id: incident-management/major-incident-trigger-rules
+  title: Create trigger rules for major incidents
+  area: incident-management
+  path: data/kb/incident-management/major-incident-trigger-rules.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/major-incident-trigger-rules.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/major-incident-trigger-rules.html
+  last_modified: '2026-09-10'
+  topic_type: task
+  bytes: 5466
+  sha256: d15a6e6f9e8f0abcbbeec6f40ac6597fd0c3485761524c5263cb9310a885a2f2
+- id: incident-management/reopening-incident
+  title: Reopening an incident
+  area: incident-management
+  path: data/kb/incident-management/reopening-incident.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/reopening-incident.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/reopening-incident.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 4133
+  sha256: ab455754ea3ac0bd4e7e142af854e5a0410bb20f4712c6f939001cb1a5760f5f
+- id: incident-management/resolve-and-close-an-incident
+  title: Resolve and close an incident
+  area: incident-management
+  path: data/kb/incident-management/resolve-and-close-an-incident.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/incident-management/resolve-and-close-an-incident.md
+  url: https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html
+  last_modified: '2026-09-10'
+  topic_type: task
+  bytes: 4256
+  sha256: 3ae1caab109cee6a99e1d5fbbfe8c010a37f6a3a6f54dcdd3a8242c147d9a202
+- id: change-management/c_AffectedCIsAndImpactedServices
+  title: Associated CIs on a change request
+  area: change-management
+  path: data/kb/change-management/c_AffectedCIsAndImpactedServices.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/c_AffectedCIsAndImpactedServices.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 8686
+  sha256: 7cfec8f442783108d314be151d5230e4c8b969d82500782f91d6ea37936468d9
+- id: change-management/c_ChangeStateModel
+  title: State model and transitions
+  area: change-management
+  path: data/kb/change-management/c_ChangeStateModel.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/c_ChangeStateModel.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 7096
+  sha256: 1e0f41cc871f329b5b4f81c05bf91c2b30cad58e1a23304d05aaf0d6fc625bb6
+- id: change-management/c_ConflictDetection
+  title: Conflict detection
+  area: change-management
+  path: data/kb/change-management/c_ConflictDetection.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/c_ConflictDetection.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/c_ConflictDetection.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6727
+  sha256: 38a9a1702f567cff78785d62fe1069544c9e5288a9d75f173c3f28c0ca21899e
+- id: change-management/c_ITILChangeManagement
+  title: Change Management
+  area: change-management
+  path: data/kb/change-management/c_ITILChangeManagement.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/c_ITILChangeManagement.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/c_ITILChangeManagement.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 5228
+  sha256: 3405fe00e996861d77339bb4d94016c85282df938370af3cd97f1cbaeb54da16
+- id: change-management/change-approval-policy-decision-builder
+  title: Create a change approval policy using Decision Builder
+  area: change-management
+  path: data/kb/change-management/change-approval-policy-decision-builder.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/change-approval-policy-decision-builder.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/change-approval-policy-decision-builder.html
+  last_modified: '2026-09-10'
+  topic_type: task
+  bytes: 5480
+  sha256: bfe51e545f9f9d44139cf8fe5131ade98e6081613e83c9580890b98921600f59
+- id: change-management/change-types
+  title: Change types
+  area: change-management
+  path: data/kb/change-management/change-types.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/change-types.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html
+  last_modified: '"2026-09-10"'
+  topic_type: concept
+  bytes: 5119
+  sha256: dd2aaf11e5d0f813d29cd110e1f006e3b883ad645a68453c4b5efb429affef93
+- id: change-management/define-risk-and-impact-conditions
+  title: Add or modify risk and impact conditions
+  area: change-management
+  path: data/kb/change-management/define-risk-and-impact-conditions.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/define-risk-and-impact-conditions.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/define-risk-and-impact-conditions.html
+  last_modified: '2026-07-16'
+  topic_type: task
+  bytes: 6298
+  sha256: a85b47b338552367437acad19852994047bb2bd778aa91398b04b9ef3796e399
+- id: change-management/normal-standard-emergency-states
+  title: State progression for normal, standard, and emergency changes
+  area: change-management
+  path: data/kb/change-management/normal-standard-emergency-states.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-service-management/change-management/normal-standard-emergency-states.md
+  url: https://www.servicenow.com/docs/r/it-service-management/change-management/normal-standard-emergency-states.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 4634
+  sha256: 723c786a9e56b26660765f140723b3bfd5d7a452b9bc7b327b40859dafe11712
+- id: cmdb/c_BaselineCMDB
+  title: Baseline CMDB
+  area: cmdb
+  path: data/kb/cmdb/c_BaselineCMDB.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_BaselineCMDB.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_BaselineCMDB.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 7851
+  sha256: 5120c3838f0d17cb604722acbc323f646fdd51aa1e91296ee23c159a169979e5
+- id: cmdb/c_CIRelationships
+  title: CI relationships in the CMDB
+  area: cmdb
+  path: data/kb/cmdb/c_CIRelationships.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 10974
+  sha256: 4574a2a2e728caef7f9209a5d558bda3aebe47c2bee5aec0cdf0b8d081928e9f
+- id: cmdb/c_CMDBClassifications
+  title: CMDB classifications and class dependency
+  area: cmdb
+  path: data/kb/cmdb/c_CMDBClassifications.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_CMDBClassifications.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBClassifications.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6200
+  sha256: 40aa6fc340a71b2c784c76c6e17eb49a7d54bf51a13b610ae8198d4b7d58c415
+- id: cmdb/c_CMDBHealth
+  title: CMDB Health
+  area: cmdb
+  path: data/kb/cmdb/c_CMDBHealth.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_CMDBHealth.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBHealth.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6813
+  sha256: 476537f0f0b09bd781826679ae1aa66b025b80d060cca420628bad94cf5a4917
+- id: cmdb/c_CMDBIdentifyandReconcile
+  title: CMDB Identification and Reconciliation \(IRE\)
+  area: cmdb
+  path: data/kb/cmdb/c_CMDBIdentifyandReconcile.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_CMDBIdentifyandReconcile.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBIdentifyandReconcile.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 8127
+  sha256: c74a36a267e2e83c9da64fe91704a542251420b16b4c52750c12aef54cbd0d94
+- id: cmdb/c_ConfigurationManagementDatabase
+  title: CMDB schema model
+  area: cmdb
+  path: data/kb/cmdb/c_ConfigurationManagementDatabase.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_ConfigurationManagementDatabase.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ConfigurationManagementDatabase.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 7203
+  sha256: e11433b270287974ef134220e676ceff13757c0a59cac629016f3fe3cfe93cee
+- id: cmdb/c_ITILConfigurationManagement
+  title: Configuration Management Database \(CMDB\)
+  area: cmdb
+  path: data/kb/cmdb/c_ITILConfigurationManagement.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_ITILConfigurationManagement.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ITILConfigurationManagement.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6926
+  sha256: 43d111a1ffa9712da3911b76127b4f14c30c0b02ec0943cf45de2571a8150a32
+- id: cmdb/c_IdentificationRules
+  title: Identification rules
+  area: cmdb
+  path: data/kb/cmdb/c_IdentificationRules.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/c_IdentificationRules.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_IdentificationRules.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 10751
+  sha256: a5b701b9d7bf0d2fa7783cf77ca995f2e928bdeb5575464af45f033488a9965c
+- id: discovery/c_DiscoveryBehaviors
+  title: Discovery behaviors
+  area: discovery
+  path: data/kb/discovery/c_DiscoveryBehaviors.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_DiscoveryBehaviors.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryBehaviors.html
+  last_modified: '2026-10-20'
+  topic_type: concept
+  bytes: 6875
+  sha256: fa0479a602e6c0d0f41ebd934d27f20fe2ce1f91fc158d20f534c1340943d6df
+- id: discovery/c_DiscoveryErrorMessages
+  title: Discovery error messages
+  area: discovery
+  path: data/kb/discovery/c_DiscoveryErrorMessages.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_DiscoveryErrorMessages.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryErrorMessages.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 11062
+  sha256: 92f9d94ab0a84c867e470b6b476f4ac624a851d7faa6b338b9e4b1c3fe7a69dd
+- id: discovery/c_DiscoveryIdentifiers
+  title: Discovery identifiers
+  area: discovery
+  path: data/kb/discovery/c_DiscoveryIdentifiers.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_DiscoveryIdentifiers.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryIdentifiers.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 9391
+  sha256: e95caabfb2ea38ee2bccc5c5b27f52ae661ac9a7b37974742a1174fa545c5e9a
+- id: discovery/c_DiscoveryProbesAndSensors
+  title: Discovery probes and sensors
+  area: discovery
+  path: data/kb/discovery/c_DiscoveryProbesAndSensors.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_DiscoveryProbesAndSensors.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryProbesAndSensors.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 7431
+  sha256: c4513e334f426c0208e6ec063c9c4f3d83f5f949ca7541944ac5858a52e0abd1
+- id: discovery/c_GetStartedWithDiscovery
+  title: Exploring Discovery
+  area: discovery
+  path: data/kb/discovery/c_GetStartedWithDiscovery.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_GetStartedWithDiscovery.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_GetStartedWithDiscovery.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 9817
+  sha256: b718fb0dd15ba0c313317874f2be56ee31766e88e480f60549b533a8ee2050dc
+- id: discovery/c_NetworkDiscovery
+  title: Network discovery
+  area: discovery
+  path: data/kb/discovery/c_NetworkDiscovery.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/c_NetworkDiscovery.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/c_NetworkDiscovery.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 12120
+  sha256: a15e2d7e5bff6d12b9fd672a4d18dad11e17e892dfc1e682fbf8d97a88964aca
+- id: discovery/discovery-classifiers
+  title: Discovery classifiers
+  area: discovery
+  path: data/kb/discovery/discovery-classifiers.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/discovery-classifiers.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/discovery-classifiers.html
+  last_modified: '2026-11-01'
+  topic_type: concept
+  bytes: 10246
+  sha256: cf231590d2b298287b3ac45b3f04d2b1e4db89bb72de7725fd456311c5645988
+- id: discovery/r_DiscoveryPortsAndProtocols
+  title: Shazzam probe, port probes, and protocols
+  area: discovery
+  path: data/kb/discovery/r_DiscoveryPortsAndProtocols.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/it-operations-management/discovery/r_DiscoveryPortsAndProtocols.md
+  url: https://www.servicenow.com/docs/r/it-operations-management/discovery/r_DiscoveryPortsAndProtocols.html
+  last_modified: '2026-09-10'
+  topic_type: reference
+  bytes: 6891
+  sha256: 2e9d84654014b1fbc94ee46860c91b6a541a8279a47480be3cbd7767d31655f3
+- id: knowledge-management/article-validity
+  title: Validity of a knowledge article
+  area: knowledge-management
+  path: data/kb/knowledge-management/article-validity.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/article-validity.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/article-validity.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 5610
+  sha256: cb1a129b3224ba20c7e204c7e66e9038813badd0380801bcae4d46a6c0533bc6
+- id: knowledge-management/article-versioning-changes
+  title: Article versioning changes
+  area: knowledge-management
+  path: data/kb/knowledge-management/article-versioning-changes.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/article-versioning-changes.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/article-versioning-changes.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6125
+  sha256: 107ab183a8ee76bb6a6257a7d00ac77f79e446e856bf319b2f0245f7135db0f2
+- id: knowledge-management/creating-and-maintaining-articles
+  title: Creating and maintaining articles
+  area: knowledge-management
+  path: data/kb/knowledge-management/creating-and-maintaining-articles.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/creating-and-maintaining-articles.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/creating-and-maintaining-articles.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6238
+  sha256: 7fbcbf15d8184e6d2e39027edd33c9a0af4df304c1cbdd7301a88db371926fe2
+- id: knowledge-management/exploring-knowledge-management
+  title: Exploring Knowledge Management
+  area: knowledge-management
+  path: data/kb/knowledge-management/exploring-knowledge-management.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/exploring-knowledge-management.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/exploring-knowledge-management.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 6181
+  sha256: 33281127ed63eaf7cf6ad08743ea1219259320da1271082982c43f9770b91114
+- id: knowledge-management/knowledge-article-states
+  title: Knowledge article states
+  area: knowledge-management
+  path: data/kb/knowledge-management/knowledge-article-states.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/knowledge-article-states.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/knowledge-article-states.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 3310
+  sha256: f921e54400a2e162f7a3f2d11e86d06a6c8795cd8fd6abce015882a41e04bb08
+- id: knowledge-management/r_KnowledgeSearch
+  title: Search using Knowledge Management v3
+  area: knowledge-management
+  path: data/kb/knowledge-management/r_KnowledgeSearch.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/r_KnowledgeSearch.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeSearch.html
+  last_modified: '2026-09-10'
+  topic_type: reference
+  bytes: 4879
+  sha256: c51a9f0890083167d2f508b1a3a21e9c14d604a0c5ce1cf01d729490e015d4b2
+- id: knowledge-management/use-article-quality-index
+  title: Use Article Quality Index
+  area: knowledge-management
+  path: data/kb/knowledge-management/use-article-quality-index.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/use-article-quality-index.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/use-article-quality-index.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 3142
+  sha256: 196032887e190ff5fb846fa87758c760d7c670c95d9b3aeb8a59663e36663dba
+- id: knowledge-management/user-access-knowledge
+  title: Managing access to knowledge bases and knowledge articles
+  area: knowledge-management
+  path: data/kb/knowledge-management/user-access-knowledge.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/knowledge-management/user-access-knowledge.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/user-access-knowledge.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 14410
+  sha256: 208581bfbaec8bdf560f93568095ee9064a443b61e0e5259a4f92013b156895a
+- id: runbooks/RB-01-linux-disk-pressure-triage
+  title: Linux server disk pressure triage
+  area: runbooks
+  path: knowledge/runbooks/RB-01-linux-disk-pressure-triage.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-01-linux-disk-pressure-triage.md
+  last_modified: '2026-10-02'
+  topic_type: runbook
+  bytes: 3091
+  sha256: e21902269bfbada60fd2b5ae2cd7ab1f10484b81f9d96bd377b9d5469e0a47c6
+- id: runbooks/RB-02-print-queue-jam-paper-supplier
+  title: Print queue jam after a paper supplier change
+  area: runbooks
+  path: knowledge/runbooks/RB-02-print-queue-jam-paper-supplier.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-02-print-queue-jam-paper-supplier.md
+  last_modified: '2026-10-14'
+  topic_type: runbook
+  bytes: 3736
+  sha256: dd542b9ad982b046c1f4bf81498ef7936ddf799004db6d4365ad664a8c5f9439
+- id: runbooks/RB-03-firmware-rollback-print-fleet
+  title: Firmware rollback procedure for the print fleet (bundle SN-4471-B)
+  area: runbooks
+  path: knowledge/runbooks/RB-03-firmware-rollback-print-fleet.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-03-firmware-rollback-print-fleet.md
+  last_modified: '2026-11-06'
+  topic_type: runbook
+  bytes: 4354
+  sha256: a0ec3e485b4dc4add967c5c927777f674604813f47f2ab096f7f2713161d7a36
+- id: runbooks/RB-04-change-freeze-peak-trading
+  title: Raising an exception to a change freeze
+  area: runbooks
+  path: knowledge/runbooks/RB-04-change-freeze-peak-trading.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-04-change-freeze-peak-trading.md
+  last_modified: '2026-09-22'
+  topic_type: runbook
+  bytes: 2930
+  sha256: 6a4f5d74b58f12b0c59eb050890d608c63f67218ff8e0e0c6c5ddbde575ed0fc
+- id: runbooks/RB-05-major-incident-bridge-call
+  title: Running a P1 major incident bridge call
+  area: runbooks
+  path: knowledge/runbooks/RB-05-major-incident-bridge-call.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-05-major-incident-bridge-call.md
+  last_modified: '2026-10-19'
+  topic_type: runbook
+  bytes: 3405
+  sha256: 84d99f5b324497c250ab876d635310085a83dbebc8891ac4c71cdab926c88dab
+- id: runbooks/RB-06-cmdb-record-quality-gate
+  title: CMDB record quality gate before a production change
+  area: runbooks
+  path: knowledge/runbooks/RB-06-cmdb-record-quality-gate.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-06-cmdb-record-quality-gate.md
+  last_modified: '2026-09-30'
+  topic_type: runbook
+  bytes: 3290
+  sha256: a598c55e64d1ffbf01e8d3589325f270c30e30d7e94e131d6a07044853e993a7
+- id: runbooks/RB-07-certificate-expiry-triage
+  title: TLS certificate expiry triage and renewal
+  area: runbooks
+  path: knowledge/runbooks/RB-07-certificate-expiry-triage.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-07-certificate-expiry-triage.md
+  last_modified: '2026-10-27'
+  topic_type: runbook
+  bytes: 3216
+  sha256: 7891933c71b13fcd506eaf0cae1f9e8021b3e0af318995d20ce9c91ad5e242f9
+- id: runbooks/RB-08-backup-job-failure-escalation
+  title: Backup job failure escalation
+  area: runbooks
+  path: knowledge/runbooks/RB-08-backup-job-failure-escalation.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-08-backup-job-failure-escalation.md
+  last_modified: '2026-11-02'
+  topic_type: runbook
+  bytes: 2786
+  sha256: 568b2b362804c8b0159bd5182e6cbe7f41c68fec3efb4e323f75bd64f2e6b0d2
+- id: runbooks/RB-09-vpn-concentrator-restart
+  title: Restarting the VPN concentrator
+  area: runbooks
+  path: knowledge/runbooks/RB-09-vpn-concentrator-restart.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-09-vpn-concentrator-restart.md
+  last_modified: '2024-03-11'
+  topic_type: runbook
+  bytes: 2521
+  sha256: 1ac59cbdc82f919f7f85ff1ae82b7799e66f6ec184e3670a2cbba5dc3966a22c
+- id: runbooks/RB-10-knowledge-article-review-and-retirement
+  title: Reviewing and retiring a knowledge article
+  area: runbooks
+  path: knowledge/runbooks/RB-10-knowledge-article-review-and-retirement.md
+  source: local
+  source_url: ''
+  url: https://github.com/jnichols-ai-lab/opsagent/blob/main/knowledge/runbooks/RB-10-knowledge-article-review-and-retirement.md
+  last_modified: '2026-10-08'
+  topic_type: runbook
+  bytes: 2946
+  sha256: e9a3c9b925c259500482fd70f000e767ea850e96a6c5ddc8cd90d3dda6a86bc6

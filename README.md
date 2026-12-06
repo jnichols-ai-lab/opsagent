@@ -40,9 +40,9 @@ system of record — stops and waits for a human. The interesting engineering is
 model call. It is the **evaluation harness**, the **approval gate**, 
 and the **audit ledger** around it.
 
-The domain is IT service management, an area that I have many years of experience it.
-It is where every large enterprise can successfully employ agentic AI. This application is
-not another generic assistant.
+The domain is IT service management, which is where my thirty years of experience sits and
+where every large enterprise can realistically employ agentic AI. This is not another
+generic assistant.
 
 **Read first:** [docs/architecture.md](docs/architecture.md) ·
 [docs/scorecard.md](docs/scorecard.md) · [docs/adr/](docs/adr/)
@@ -128,7 +128,7 @@ flowchart TB
     CI -.deploy gate.-> App
 ```
 
-### Approval flow
+### The approval flow (the part that matters)
 
 ```mermaid
 sequenceDiagram
@@ -161,7 +161,7 @@ hash will not match and the tool refuses. That property is asserted in
 
 ---
 
-## Repo layout (planned)
+## Repo layout
 
 ```
 opsagent/
@@ -196,14 +196,15 @@ opsagent/
 ## Quickstart
 
 ```bash
-# prerequisites: Python 3.12, uv, az CLI (logged in), an Azure subscription,
-# a Microsoft Foundry project, and a ServiceNow Personal Developer Instance (PDI)
+# prerequisites: Python 3.12, uv, az CLI and azd (logged in), an Azure subscription,
+# and a ServiceNow Personal Developer Instance (PDI)
 
 git clone https://github.com/jnichols-ai-lab/opsagent && cd opsagent
 uv sync --all-extras
 cp .env.example .env          # AZURE_AI_PROJECT_ENDPOINT, SERVICENOW_INSTANCE_URL, ...
 
-azd up                        # or: az deployment sub create -f infra/bicep/main.bicep
+azd env new opsagent-dev      # choose your subscription; location australiaeast
+azd provision                 # or: az deployment group create -g rg-opsagent-dev -f infra/bicep/main.bicep
 uv run python scripts/seed_kb.py --source ./data/runbooks
 uv run uvicorn opsagent.api.main:app --reload
 
@@ -215,9 +216,37 @@ curl -s localhost:8000/chat -H 'content-type: application/json' \
 uv run python evals/run_evals.py --suite golden --publish docs/scorecard.md
 ```
 
-Auth is keyless throughout: `DefaultAzureCredential` locally, managed identity in Azure.
-No keys in `.env`, no secrets in the repo. ServiceNow credentials live in Key Vault and are
-read only by the MCP server's identity.
+`azd provision` creates the resource group `rg-opsagent-dev` in Australia East and
+everything scoped to it — the portal is never used to type a resource name:
+
+| Resource | Name | Notes |
+|---|---|---|
+| Resource group | `rg-opsagent-dev` | created by azd as `rg-<environment>` |
+| Foundry resource | `aif-opsagent-dev` | globally unique; the name *is* the subdomain |
+| Foundry project | `opsagent` | no hyphen: the portal rejects them inconsistently |
+| Model deployments | `chat`, `embed` | `gpt-4o`, `text-embedding-3-small` (1536 dims) |
+| Azure AI Search | `srch-opsagent-dev` | free tier, semantic ranker on the free allowance |
+
+Project endpoint: `https://aif-opsagent-dev.services.ai.azure.com/api/projects/opsagent`
+
+Names are parameters, not constants. If `aif-opsagent-dev` or `srch-opsagent-dev` is
+already taken (both are globally unique), override without editing Bicep:
+
+```bash
+azd env set FOUNDRY_NAME aif-opsagent-dev-au7k2
+azd env set SEARCH_NAME  srch-opsagent-dev-au7k2
+azd provision
+```
+
+Provisioning also creates three role assignments, so the deploying identity needs
+**Owner** or **User Access Administrator** on the subscription. That is the whole
+point: no keys are minted, and `DefaultAzureCredential` works immediately after.
+
+Auth is keyless on the Azure path: `DefaultAzureCredential` locally, managed identity in
+Azure. No keys in `.env`, no secrets in the repo. ServiceNow credentials live in Key Vault and
+are read only by the MCP server's identity. If the optional cross-provider comparison is
+enabled (ADR-0007), those third-party keys are also Key Vault entries read by managed identity
+— never environment variables, and never the default path.
 
 ---
 
@@ -340,7 +369,7 @@ and [`azure-ai-evaluation`](https://learn.microsoft.com/en-us/python/api/azure-a
 Jason Nichols — AI solutions architect and 30-year IT veteran; ServiceNow Principal
 Technical Trainer and Certified Technical Architect programme facilitator.
 YouTube: [Secretary of Simplification](https://www.youtube.com/@secretaryofsimplification) ·
-LinkedIn: [<your-name>](https://www.linkedin.com/in/jasonnichols-io)
+LinkedIn: [jasonnichols-io](https://www.linkedin.com/in/jasonnichols-io)
 
 Not affiliated with or endorsed by ServiceNow or Microsoft. ServiceNow is a trademark of
 ServiceNow, Inc. Built against a personal developer instance with synthetic data only.
