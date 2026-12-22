@@ -26,3 +26,4 @@ htmlcov/
 data/kb/
 evals/results/local/
 *.log
+data/chunks/

@@ -38,7 +38,7 @@ def openai_client() -> AzureOpenAI:
 def embed_texts(texts: list[str], *, batch_size: int = 16, retries: int = 5) -> list[list[float]]:
     """Embed a list of strings, preserving order.
 
-    Batched because one request per chunk is slow and one request for 217 chunks
+    Batched because one request per chunk is slow and one request for 263 chunks
     is a single point of failure. Retried with exponential backoff because the
     embedding deployment has a tokens-per-minute quota and a 429 is a normal
     operating condition, not a bug.
