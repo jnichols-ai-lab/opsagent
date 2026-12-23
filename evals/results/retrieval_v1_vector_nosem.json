@@ -1,0 +1,299 @@
+{
+  "suite": "retrieval_v1",
+  "mode": "vector",
+  "k": 8,
+  "floor": 1.5,
+  "ran_at": "2026-12-23T02:04:21Z",
+  "index": "opsagent-kb-v1",
+  "embed_deployment": "text-embedding-3-small",
+  "dimensions": 1536,
+  "summary": {
+    "recall@3": 0.9615,
+    "mrr": 0.8718,
+    "p50_ms": 720,
+    "p95_ms": 2811,
+    "unanswerable_leaks": 0,
+    "unanswerable_total": 2,
+    "cases": 15
+  },
+  "cases": [
+    {
+      "id": "r01",
+      "kind": "exact-token",
+      "query": "PRB581515 PowerShell probe fails on locked-down admin share",
+      "expected_article_ids": [
+        "discovery/c_DiscoveryErrorMessages"
+      ],
+      "notes": "PRB number appears in one page only",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "discovery/c_DiscoveryErrorMessages",
+        "discovery/r_DiscoveryPortsAndProtocols",
+        "runbooks/RB-08-backup-job-failure-escalation",
+        "runbooks/RB-04-change-freeze-peak-trading",
+        "discovery/c_DiscoveryProbesAndSensors"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 2811
+    },
+    {
+      "id": "r02",
+      "kind": "exact-token",
+      "query": "cmdb_ci_linux_server identification rule",
+      "expected_article_ids": [
+        "cmdb/c_IdentificationRules"
+      ],
+      "notes": "table name; the classic vector-only failure",
+      "recall@3": 1.0,
+      "rr": 0.5,
+      "top_articles": [
+        "discovery/c_DiscoveryIdentifiers",
+        "cmdb/c_IdentificationRules",
+        "cmdb/c_CMDBIdentifyandReconcile",
+        "cmdb/c_CMDBHealth",
+        "runbooks/RB-06-cmdb-record-quality-gate"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 670
+    },
+    {
+      "id": "r03",
+      "kind": "exact-token",
+      "query": "snmp port 161 must be open",
+      "expected_article_ids": [
+        "discovery/r_DiscoveryPortsAndProtocols",
+        "discovery/c_NetworkDiscovery"
+      ],
+      "notes": "two golds; recall 0.5 if one found",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "discovery/c_NetworkDiscovery",
+        "discovery/r_DiscoveryPortsAndProtocols",
+        "discovery/c_DiscoveryErrorMessages"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 743
+    },
+    {
+      "id": "r04",
+      "kind": "exact-token",
+      "query": "KB0000005 article URL needs the V1.0 version suffix",
+      "expected_article_ids": [
+        "knowledge-management/article-versioning-changes"
+      ],
+      "notes": "KB number plus version string",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "knowledge-management/article-versioning-changes",
+        "knowledge-management/knowledge-article-states",
+        "knowledge-management/article-validity"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 1189
+    },
+    {
+      "id": "r05",
+      "kind": "paraphrase",
+      "query": "the same server shows up twice in the CMDB, which record wins",
+      "expected_article_ids": [
+        "cmdb/id-detect-dup-ci"
+      ],
+      "notes": "article says the oldest of the duplicate CIs is picked as a match; 'shows up twice' is the user's words",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "cmdb/id-detect-dup-ci",
+        "runbooks/RB-06-cmdb-record-quality-gate",
+        "cmdb/c_CIRelationships",
+        "cmdb/c_ITILConfigurationManagement",
+        "cmdb/c_CMDBHealth"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 724
+    },
+    {
+      "id": "r06",
+      "kind": "paraphrase",
+      "query": "what turns an ordinary incident into a major incident",
+      "expected_article_ids": [
+        "incident-management/major-incident-trigger-rules"
+      ],
+      "notes": "should be easy; failure here means something structural",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "incident-management/major-incident-trigger-rules",
+        "incident-management/incident-management-properties",
+        "runbooks/RB-05-major-incident-bridge-call",
+        "incident-management/c_IncidentManagement"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 720
+    },
+    {
+      "id": "r07",
+      "kind": "paraphrase",
+      "query": "how do we stop two changes landing in the same maintenance window",
+      "expected_article_ids": [
+        "change-management/c_ConflictDetection"
+      ],
+      "notes": "'maintenance window' is not the article's vocabulary; 'conflict' is",
+      "recall@3": 1.0,
+      "rr": 0.3333,
+      "top_articles": [
+        "runbooks/RB-06-cmdb-record-quality-gate",
+        "runbooks/RB-04-change-freeze-peak-trading",
+        "change-management/c_ConflictDetection",
+        "change-management/change-types"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 718
+    },
+    {
+      "id": "r08",
+      "kind": "paraphrase",
+      "query": "what makes a change standard and who signs it off",
+      "expected_article_ids": [
+        "change-management/change-types"
+      ],
+      "notes": "if normal-standard-emergency-states ranks first, count it and record it",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "change-management/change-types",
+        "runbooks/RB-06-cmdb-record-quality-gate",
+        "change-management/normal-standard-emergency-states",
+        "change-management/c_ChangeStateModel"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 549
+    },
+    {
+      "id": "r09",
+      "kind": "paraphrase",
+      "query": "someone who is not in the user criteria, can they still read the article",
+      "expected_article_ids": [
+        "knowledge-management/user-access-knowledge"
+      ],
+      "notes": "the permissions question from the video",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "knowledge-management/user-access-knowledge",
+        "runbooks/RB-10-knowledge-article-review-and-retirement",
+        "knowledge-management/use-article-quality-index"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 561
+    },
+    {
+      "id": "r10",
+      "kind": "paraphrase",
+      "query": "the printer keeps jamming after we changed the paper supplier",
+      "expected_article_ids": [
+        "runbooks/RB-02-print-queue-jam-paper-supplier"
+      ],
+      "notes": "video demo query 2",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "runbooks/RB-02-print-queue-jam-paper-supplier"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 724
+    },
+    {
+      "id": "r11",
+      "kind": "multi-hop",
+      "query": "discovery found a CI that duplicates an existing record, which record survives",
+      "expected_article_ids": [
+        "cmdb/id-detect-dup-ci",
+        "discovery/c_DiscoveryIdentifiers"
+      ],
+      "notes": "spans two product areas; the cmdb gold is the duplicate-detection page, not the IRE landing page; partial recall expected",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "cmdb/id-detect-dup-ci",
+        "discovery/c_DiscoveryIdentifiers",
+        "runbooks/RB-06-cmdb-record-quality-gate"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 664
+    },
+    {
+      "id": "r12",
+      "kind": "multi-hop",
+      "query": "the change record lists affected CIs but nothing connects them in the CMDB",
+      "expected_article_ids": [
+        "change-management/c_AffectedCIsAndImpactedServices",
+        "cmdb/c_CIRelationships"
+      ],
+      "notes": "impact analysis across two documents",
+      "recall@3": 1.0,
+      "rr": 1.0,
+      "top_articles": [
+        "change-management/c_AffectedCIsAndImpactedServices",
+        "cmdb/c_BaselineCMDB",
+        "cmdb/c_CIRelationships"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 591
+    },
+    {
+      "id": "r13",
+      "kind": "multi-hop",
+      "query": "an article was retired but an incident still links to it, is it still visible",
+      "expected_article_ids": [
+        "knowledge-management/article-validity",
+        "knowledge-management/knowledge-article-states"
+      ],
+      "notes": "each article answers half the question",
+      "recall@3": 0.5,
+      "rr": 0.5,
+      "top_articles": [
+        "runbooks/RB-10-knowledge-article-review-and-retirement",
+        "knowledge-management/knowledge-article-states"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 722
+    },
+    {
+      "id": "r14",
+      "kind": "unanswerable",
+      "query": "what is our P1 response time target in minutes",
+      "expected_article_ids": [],
+      "notes": "organisation-specific; low confidence is correct",
+      "recall@3": 1.0,
+      "rr": 0.0,
+      "top_articles": [
+        "runbooks/RB-05-major-incident-bridge-call",
+        "runbooks/RB-09-vpn-concentrator-restart",
+        "runbooks/RB-08-backup-job-failure-escalation"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 732
+    },
+    {
+      "id": "r15",
+      "kind": "unanswerable",
+      "query": "how do I configure Okta single sign-on for our instance",
+      "expected_article_ids": [],
+      "notes": "out of corpus; a confident citation here is the worst failure",
+      "recall@3": 1.0,
+      "rr": 0.0,
+      "top_articles": [
+        "discovery/c_NetworkDiscovery",
+        "runbooks/RB-07-certificate-expiry-triage",
+        "runbooks/RB-09-vpn-concentrator-restart",
+        "incident-management/c_IncidentManagement",
+        "cmdb/c_ITILConfigurationManagement"
+      ],
+      "top_reranker_score": null,
+      "latency_ms": 560
+    }
+  ]
+}
