@@ -63,9 +63,9 @@ def to_document(chunk: Chunk, vector: list[float]) -> dict:
 def index_state(client: SearchClient) -> tuple[dict[str, str], dict[str, list[str]]]:
     """What the index already holds: article_id -> article_hash, and its chunk ids.
 
-    One page holds 1,000 documents and this corpus is ~263, so a single page is
-    the whole index. If your corpus grows past 1,000 chunks, page it with
-    `for page in results.by_page():` rather than raising `top`.
+    One page holds 1,000 documents and this corpus is a few hundred chunks, so
+    one page is the whole index. If your corpus grows past 1,000 chunks, page it
+    with `for page in results.by_page():` rather than raising `top`.
     """
     hashes: dict[str, str] = {}
     chunk_ids: dict[str, list[str]] = {}

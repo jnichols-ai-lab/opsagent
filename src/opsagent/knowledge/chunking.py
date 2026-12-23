@@ -57,7 +57,7 @@ def load_front_matter(path: Path) -> tuple[dict, str]:
 
     One page in this corpus (change-types.md) has an unquoted colon inside
     `description:` and is not valid YAML. Rather than fail the whole ingest on
-    article 9 of 50, fall back to reading `key: value` line by line. Tolerant,
+    article 14 of 52, fall back to reading `key: value` line by line. Tolerant,
     not clever: a fallback parse of a flat block is safe, and a crash here costs
     an hour of confusion for no benefit.
     """
