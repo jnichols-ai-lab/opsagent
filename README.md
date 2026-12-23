@@ -20,7 +20,7 @@
 | Retrieval recall@3 (15-query suite, 13 answerable) | ≥ 0.90 | 0.808 |
 | Retrieval MRR | — | 0.826 |
 | Chunks / articles indexed | — | 273 / 52 |
-| Index storage (free tier 50 MB) | < 80% | 5.41 MB (10.8%) |
+| Index storage (free tier 50 MB) | < 80% | 5.51 MB (11.0%) |
 
 Task success, groundedness, approval compliance, injection resistance, latency and
 cost are measured from Week 3 onward and remain `—`.
