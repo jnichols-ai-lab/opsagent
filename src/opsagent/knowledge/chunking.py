@@ -206,3 +206,46 @@ def parse_article(path: Path, classification: str) -> tuple[dict, list[Chunk]]:
                 )
             )
     return meta, chunks
+
+
+def parse_article_fixed(path: Path, classification: str,
+                        target: int = TARGET_TOKENS, overlap_ratio: float = OVERLAP_RATIO
+                        ) -> tuple[dict, list[Chunk]]:
+    """Control arm: ignore headings, window the whole body at a fixed token size.
+
+    This is what most tutorials do, and it is the arm that has to lose for the
+    section-based strategy to be worth its complexity.
+    """
+    meta, body = load_front_matter(path)
+    title = str(meta["title"])
+    article_id = f"{classification}/{path.stem}"
+    key_prefix = f"{classification}-{path.stem}"   # Azure keys: letters, digits, '_', '-', '=' only
+    text = normalise_markdown(body)
+    article_hash = hashlib.sha256(text.encode()).hexdigest()
+
+    chunks: list[Chunk] = []
+    step = int(target * (1 - overlap_ratio))
+    tokens = ENC.encode(text, disallowed_special=())
+    for start in range(0, max(1, len(tokens)), step):
+        piece = ENC.decode(tokens[start : start + target])
+        if len(piece.strip()) == 0:
+            continue
+        chunks.append(
+            Chunk(
+                chunk_id=f"{key_prefix}-{len(chunks):03d}",
+                article_id=article_id,
+                title=title,
+                heading_path=title,          # the honest weakness: no section anchor
+                content=piece,
+                embed_text=f"{title}\n\n{piece}",
+                url=re.sub(r"\\(.)", r"\1", str(meta.get("canonical_url", ""))),
+                last_modified=str(meta.get("last_updated", "")),
+                classification=str(meta.get("classification", classification)),
+                content_hash=hashlib.sha256(f"{title}\n\n{piece}".encode()).hexdigest(),
+                article_hash=article_hash,
+                token_count=count_tokens(f"{title}\n\n{piece}"),
+            )
+        )
+        if start + target >= len(tokens):
+            break
+    return meta, chunks

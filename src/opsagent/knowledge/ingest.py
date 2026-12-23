@@ -9,17 +9,17 @@ from azure.search.documents import SearchClient
 
 from opsagent.config import ROOT, settings
 from opsagent.foundry.client import credential, embed_texts
-from opsagent.knowledge.chunking import Chunk, parse_article
+from opsagent.knowledge.chunking import Chunk, parse_article, parse_article_fixed
 from opsagent.knowledge.index_schema import ensure_index, index_client
 
 UPLOAD_BATCH = 50
 SELECT_STATE = ["chunk_id", "article_id", "article_hash"]
 
 
-def search_client() -> SearchClient:
+def search_client(index_name: str | None = None) -> SearchClient:
     return SearchClient(
         endpoint=settings.search_endpoint,
-        index_name=settings.index_name,
+        index_name=index_name or settings.index_name,
         credential=credential(),
     )
 
@@ -79,14 +79,16 @@ def index_state(client: SearchClient) -> tuple[dict[str, str], dict[str, list[st
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recreate", action="store_true", help="delete the index first (chunking experiments)")
+    parser.add_argument("--strategy", choices=["section", "fixed"], default="section")
+    parser.add_argument("--index", default=settings.index_name)
     args = parser.parse_args()
 
     if args.recreate:
         index_client().delete_index(settings.index_name)
         print(f"deleted index {settings.index_name}")
 
-    ensure_index()
-    client = search_client()
+    ensure_index(name=args.index)
+    client = search_client(args.index)
     hashes, chunk_ids = index_state(client)
     manifest = load_manifest()
 
@@ -99,7 +101,8 @@ def main() -> int:
             print(f"MISSING: {article['id']} -> {article['path']} (run scripts/fetch_corpus.py)")
             return 1
 
-        _, chunks = parse_article(path, article["area"])
+        parse = parse_article if args.strategy == "section" else parse_article_fixed
+        _, chunks = parse(path, article["area"])
         if not chunks:
             print(f"WARNING: {article['id']} produced no chunks; skipped")
             continue
