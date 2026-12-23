@@ -1,6 +1,6 @@
 # The corpus contract. Article ids are stable and are referenced by eval labels - do not renumber.
-version: 1
-description: 'Corpus for index opsagent-kb-v1: 40 public ServiceNow documentation articles plus 10 synthetic operations
+version: 2
+description: 'Corpus for index opsagent-kb-v1: 42 public ServiceNow documentation articles plus 10 synthetic operations
   runbooks. This file is the contract - ingest reads it, scripts/fetch_corpus.py rebuilds data/kb from it.'
 retrieved_from:
   repo: ServiceNow/ServiceNowDocs
@@ -274,6 +274,28 @@ articles:
   topic_type: concept
   bytes: 10751
   sha256: a5b701b9d7bf0d2fa7783cf77ca995f2e928bdeb5575464af45f033488a9965c
+- id: cmdb/id-detect-dup-ci
+  title: Detecting duplicate CIs
+  area: cmdb
+  path: data/kb/cmdb/id-detect-dup-ci.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/id-detect-dup-ci.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/id-detect-dup-ci.html
+  last_modified: '2026-09-10'
+  topic_type: concept
+  bytes: 14066
+  sha256: 467cfd67c5c777134b9cef80e81aad3c2bfd8c20ceaad25d15f100da68896612
+- id: cmdb/r_ReconciliationRulesPrinciples
+  title: Reconciliation rules
+  area: cmdb
+  path: data/kb/cmdb/r_ReconciliationRulesPrinciples.md
+  source: github
+  source_url: https://raw.githubusercontent.com/ServiceNow/ServiceNowDocs/08d5adb69e2906e0d6c498db7e06a864fd422ffb/markdown/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.md
+  url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html
+  last_modified: '2026-09-10'
+  topic_type: reference
+  bytes: 9381
+  sha256: 8a48a2c3c8edd1fc8c02b8af7e4354df30808799502f8d8ebcd7331bf1314e37
 - id: discovery/c_DiscoveryBehaviors
   title: Discovery behaviors
   area: discovery
