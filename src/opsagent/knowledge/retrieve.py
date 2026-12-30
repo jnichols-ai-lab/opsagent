@@ -26,7 +26,7 @@ from opsagent.knowledge.ingest import search_client
 
 Mode = Literal["text", "vector", "hybrid"]
 SELECT = [
-    "chunk_id", "article_id", "title", "heading_path", "content",
+    "chunk_id", "article_id", "title", "heading_path", "content", "content_hash",
     "url", "last_modified", "classification",
 ]
 CANDIDATES = 50  # how many each leg hands to the ranker; the ranker's ceiling
@@ -40,6 +40,7 @@ class Citation(BaseModel):
     title: str
     heading_path: str
     content: str
+    content_hash: str  # sha256 of the text that was embedded; the version of the chunk
     url: str
     last_modified: str
     score: float
@@ -50,12 +51,16 @@ class RetrievalResponse(BaseModel):
     query: str
     mode: Mode
     semantic: bool
+    # The date and time of this query, UTC. It is on the response, not on each
+    # Citation: every hit from one query has the same retrieval date.
+    retrieved_at: str
     latency_ms: int
     results: list[Citation]
 
 
 def retrieve(query: str, k: int = 8, *, mode: Mode = "hybrid", semantic: bool = True) -> RetrievalResponse:
     started = time.perf_counter()
+    retrieved_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     client = search_client()
 
     vector_queries = None
@@ -95,6 +100,7 @@ def retrieve(query: str, k: int = 8, *, mode: Mode = "hybrid", semantic: bool = 
             title=hit["title"],
             heading_path=hit["heading_path"],
             content=hit["content"],
+            content_hash=hit["content_hash"],
             url=hit["url"],
             last_modified=hit["last_modified"],
             score=hit.get("@search.score", 0.0),
@@ -105,7 +111,8 @@ def retrieve(query: str, k: int = 8, *, mode: Mode = "hybrid", semantic: bool = 
         for hit in hits
     ]
     return RetrievalResponse(
-        query=query, mode=mode, semantic=semantic, latency_ms=latency_ms, results=results
+        query=query, mode=mode, semantic=semantic, retrieved_at=retrieved_at,
+        latency_ms=latency_ms, results=results,
     )
 
 
@@ -125,12 +132,13 @@ def main() -> int:
         return 0
 
     print(f"{len(response.results)} results in {response.latency_ms} ms "
-          f"(mode={response.mode}, semantic={response.semantic})\n")
+          f"(mode={response.mode}, semantic={response.semantic})")
+    print(f"retrieved_at {response.retrieved_at}\n")
     for rank, hit in enumerate(response.results, 1):
         rerank = f"{hit.reranker_score:.2f}" if hit.reranker_score is not None else "  - "
         print(f"{rank}. [{hit.score:.4f} | rerank {rerank}] {hit.article_id}")
         print(f"   {hit.heading_path}")
-        print(f"   {hit.url}  (modified {hit.last_modified[:10]})")
+        print(f"   {hit.url}  (modified {hit.last_modified[:10]}, hash {hit.content_hash[:12]})")
         print(f"   {hit.content[:160].replace(chr(10), ' ')}...\n")
     if response.semantic and all(h.reranker_score is None for h in response.results):
         print("NOTE: query_type=semantic was requested but no reranker scores came back.")

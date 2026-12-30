@@ -44,7 +44,7 @@ def main() -> int:
         order_by=["last_modified asc"],
         top=1000,
     )
-    print("\noldest articles (the audit question nobody asks):")
+    print("\noldest articles (can be asked in an audit):")
     seen: set[str] = set()
     for row in stale:
         if row["article_id"] in seen:

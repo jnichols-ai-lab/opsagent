@@ -38,8 +38,9 @@ resource service 'Microsoft.Search/searchServices@2024-06-01-preview' = {
     replicaCount: 1
     partitionCount: 1
     hostingMode: 'default'
-    // Free semantic ranker: 1,000 requests/month, then ~US$1 per 1,000. The eval
-    // script counts requests so the limit is not discovered during a demo.
+    // Semantic ranker, free plan: 1,000 requests/month at no charge. The next
+    // request returns a quota error, not a charge. One search request with
+    // queryType=semantic uses one request, whatever the candidate count.
     semanticSearch: 'free'
     // Keyless. Queries and indexing use Entra ID tokens; no admin or query keys.
     disableLocalAuth: true
